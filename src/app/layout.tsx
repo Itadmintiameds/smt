@@ -1,7 +1,8 @@
+// src/app/layout.tsx
 import type { Metadata } from "next";
-import "./globals.css";
+import { DarkModeProvider } from "@/components/Header";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SMT Trust",
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-white text-black">
-        <Header />
-        <main className="flex w-full justify-center">{children}</main>
-        <Footer />
+      <body>
+        <DarkModeProvider>
+          <Header />
+          <main>{children}</main>
+        </DarkModeProvider>
       </body>
     </html>
   );
